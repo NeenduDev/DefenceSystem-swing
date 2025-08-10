@@ -8,13 +8,24 @@ package defencesystem;
  *
  * @author Neendu
  */
-public class Helicopter extends javax.swing.JFrame {
+public class Helicopter extends javax.swing.JFrame implements Observer {
+
+    private MainController mainController;
 
     /**
      * Creates new form Helicopter
      */
     public Helicopter() {
         initComponents();
+    }
+
+    public Helicopter(MainController mainController) {
+        this.mainController = mainController;
+        initComponents();
+    }
+
+    public void setMainController(MainController mainController) {
+        this.mainController = mainController;
     }
 
     /**
@@ -27,11 +38,80 @@ public class Helicopter extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
+        Btn1 = new javax.swing.JButton();
+        Btn2 = new javax.swing.JButton();
+        Btn3 = new javax.swing.JButton();
+        hasPositionedCheckBox = new javax.swing.JCheckBox();
+        SoldiresCountSpinner = new javax.swing.JSpinner();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        AmmoCountSpinner = new javax.swing.JSpinner();
+        jSlider1 = new javax.swing.JSlider();
+        jLabel4 = new javax.swing.JLabel();
+        lblFuelAmount = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        MessageArea = new javax.swing.JTextArea();
+        toMainController = new javax.swing.JTextField();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Helicopter");
+        setLocation(new java.awt.Point(0, 500));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setText("Area is not cleared");
+
+        Btn1.setText("Shoot");
+        Btn1.setEnabled(false);
+
+        Btn2.setText("Missile operation");
+        Btn2.setEnabled(false);
+
+        Btn3.setText("Laser Operation");
+        Btn3.setEnabled(false);
+
+        hasPositionedCheckBox.setBackground(new java.awt.Color(255, 255, 255));
+        hasPositionedCheckBox.setText("Position");
+        hasPositionedCheckBox.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        hasPositionedCheckBox.setBorderPainted(true);
+        hasPositionedCheckBox.setBorderPaintedFlat(true);
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel2.setText("Soldires");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel3.setText("Ammo");
+
+        jSlider1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jSlider1.setForeground(new java.awt.Color(51, 51, 255));
+        jSlider1.setMajorTickSpacing(20);
+        jSlider1.setOrientation(javax.swing.JSlider.VERTICAL);
+        jSlider1.setPaintLabels(true);
+        jSlider1.setPaintTicks(true);
+        jSlider1.setValue(0);
+        jSlider1.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                jSlider1StateChanged(evt);
+            }
+        });
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel4.setText("Fuel");
+
+        lblFuelAmount.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblFuelAmount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblFuelAmount.setText(String.valueOf(jSlider1.getValue()));
+
+        MessageArea.setColumns(20);
+        MessageArea.setRows(5);
+        jScrollPane1.setViewportView(MessageArea);
+
+        jButton1.setText("Send");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -39,19 +119,107 @@ public class Helicopter extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(29, 29, 29)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(456, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(Btn3)
+                        .addGap(18, 18, 18)
+                        .addComponent(hasPositionedCheckBox, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(Btn1)
+                                .addGap(18, 18, 18)
+                                .addComponent(Btn2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(8, 8, 8)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(8, 8, 8)
+                                .addComponent(jLabel3))
+                            .addComponent(jLabel2))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(AmmoCountSpinner, javax.swing.GroupLayout.DEFAULT_SIZE, 83, Short.MAX_VALUE)
+                            .addComponent(SoldiresCountSpinner))
+                        .addGap(65, 65, 65)
+                        .addComponent(lblFuelAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(37, 37, 37)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(toMainController)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 452, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 78, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jSlider1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4))
+                .addGap(92, 92, 92))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(394, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(56, 56, 56)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(SoldiresCountSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel2)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(26, 26, 26)
+                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(14, 14, 14)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(Btn1)
+                            .addComponent(Btn2)
+                            .addComponent(AmmoCountSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel3))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(Btn3)
+                            .addComponent(hasPositionedCheckBox))
+                        .addGap(76, 76, 76)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(toMainController, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton1)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(22, 22, 22)
+                        .addComponent(jLabel4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblFuelAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(9, 9, 9)
+                        .addComponent(jSlider1, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(45, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jSlider1StateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_jSlider1StateChanged
+        // TODO add your handling code here:
+        lblFuelAmount.setText(String.valueOf(jSlider1.getValue()));
+    }//GEN-LAST:event_jSlider1StateChanged
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        if (toMainController.getText().isEmpty() || toMainController.getText().isBlank()) {
+            return;
+        }
+        updateSubjectMessageArea();
+        toMainController.setText("");
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    public String getFuelAmount() {
+        return lblFuelAmount.getText();
+    }
 
     /**
      * @param args the command line arguments
@@ -89,6 +257,74 @@ public class Helicopter extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JSpinner AmmoCountSpinner;
+    private javax.swing.JButton Btn1;
+    private javax.swing.JButton Btn2;
+    private javax.swing.JButton Btn3;
+    private javax.swing.JTextArea MessageArea;
+    private javax.swing.JSpinner SoldiresCountSpinner;
+    private javax.swing.JCheckBox hasPositionedCheckBox;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JSlider jSlider1;
+    private javax.swing.JLabel lblFuelAmount;
+    private javax.swing.JTextField toMainController;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void areaClearUpdate() {
+        if (mainController != null) {
+            jLabel1.setText(mainController.isAreaCleared() ? "Area Is Cleared" : "Area Is Not Cleared");
+        }
+    }
+
+    @Override
+    public void sliderBtnActivate() {
+//        if (mainController.sliderState() > 40) {
+//            Btn1.setEnabled(true);
+//            
+//            if (mainController.sliderState() > 60) {
+//                Btn2.setEnabled(true);
+//                if (mainController.sliderState() > 80) {
+//                    Btn3.setEnabled(true);
+//                } else {
+//                    Btn3.setEnabled(false);
+//                }
+//            } else {
+//                Btn2.setEnabled(false);
+//            }
+//            
+//        } else {
+//            Btn1.setEnabled(false);
+//        }
+//        if (hasPositioned.isSelected()) {
+
+        int sliderValue = mainController.sliderState(); // Store the value once
+        boolean isChecked = hasPositionedCheckBox.isSelected();
+
+        Btn1.setEnabled(isChecked && sliderValue > 40);
+        Btn2.setEnabled(isChecked && sliderValue > 60);
+        Btn3.setEnabled(isChecked && sliderValue > 80);
+//        }
+
+    }
+
+    @Override
+    public void selectedUnitState() {
+        mainController.setCurrentData(lblFuelAmount.getText(),String.valueOf( SoldiresCountSpinner.getValue()),String.valueOf(AmmoCountSpinner.getValue()),hasPositionedCheckBox.isSelected() );
+    }
+
+    @Override
+    public void updateObserversMessageArea() {
+        String message = mainController.getMainControllerMessage();
+       MessageArea.append("Main Controllroom: "+message+"\n");      
+    }
+    @Override
+    public void updateSubjectMessageArea() {
+        mainController.setMainControllerMessage("Helicopter: "+toMainController.getText()+"\n");
+    }
 }

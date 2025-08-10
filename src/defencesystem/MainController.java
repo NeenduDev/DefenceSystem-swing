@@ -11,21 +11,47 @@ import java.util.ArrayList;
  * @author Neendu
  */
 public class MainController extends javax.swing.JFrame {
+
     private final ArrayList<Observer> observerArray = new ArrayList<>();
+
     /**
      * Creates new form MainController
      */
     public MainController() {
         initComponents();
     }
-    public void addObserver(Observer observer){
-         observerArray.add(observer);
-        
+
+    public void addObserver(Observer observer) {
+        observerArray.add(observer);
+
     }
-    
-    public boolean isAreaCleared(){
+
+    public int sliderState() {
+        return BtnActivateSlider.getValue();
+    }
+
+    public void setCurrentData(String Fuel, String soldierCount, String ammoCount, boolean hasPositioned) {
+        lblFuelAmount.setText(Fuel);
+        lblSoldierCount.setText(soldierCount);
+        lblAmmoAmount.setText(ammoCount);
+        lblPosition.setText(hasPositioned ? "true" : "false");
+    }
+
+    public String getMainControllerMessage() {
+//.replaceAll("\n", " ")
+        return txtAreaSender.getText().replaceAll("\n", " ").replaceAll("\r", " "); // Get the text from the JTextArea
+    }
+
+    public void setMainControllerMessage(String message) {
+
+        txtAreaReceiver.append(message);
+
+    }
+
+    public boolean isAreaCleared() {
         return AreaClearCheckBox.isSelected();
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -36,8 +62,27 @@ public class MainController extends javax.swing.JFrame {
     private void initComponents() {
 
         AreaClearCheckBox = new javax.swing.JCheckBox();
+        BtnActivateSlider = new javax.swing.JSlider();
+        observerComboBox = new javax.swing.JComboBox<>();
+        jButton1 = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        lblFuelAmount = new javax.swing.JLabel();
+        lblAmmoAmount = new javax.swing.JLabel();
+        lblPosition = new javax.swing.JLabel();
+        lblSoldierCount = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtAreaSender = new javax.swing.JTextArea();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtAreaReceiver = new javax.swing.JTextArea();
+        btnSend = new javax.swing.JButton();
+        checkBoxPrivate = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Main Controller");
+        setLocation(new java.awt.Point(800, 500));
 
         AreaClearCheckBox.setText("Area Clear");
         AreaClearCheckBox.addActionListener(new java.awt.event.ActionListener() {
@@ -46,21 +91,163 @@ public class MainController extends javax.swing.JFrame {
             }
         });
 
+        BtnActivateSlider.setMajorTickSpacing(20);
+        BtnActivateSlider.setMinorTickSpacing(10);
+        BtnActivateSlider.setPaintLabels(true);
+        BtnActivateSlider.setPaintTicks(true);
+        BtnActivateSlider.setToolTipText("Threat Level");
+        BtnActivateSlider.setValue(0);
+        BtnActivateSlider.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        BtnActivateSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                BtnActivateSliderStateChanged(evt);
+            }
+        });
+
+        observerComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Defence", "Tank", "Submarine", "Helicopter" }));
+        observerComboBox.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                observerComboBoxActionPerformed(evt);
+            }
+        });
+
+        jButton1.setText("Collect Infromation");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel1.setText("Soldier Count");
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel2.setText("Fuel Amount");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel3.setText("Ammo Amount");
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel4.setText("Positioned?");
+
+        lblFuelAmount.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        lblFuelAmount.setText("-");
+
+        lblAmmoAmount.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        lblAmmoAmount.setText("-");
+
+        lblPosition.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        lblPosition.setText("-");
+
+        lblSoldierCount.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        lblSoldierCount.setText("-");
+
+        txtAreaSender.setColumns(20);
+        txtAreaSender.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtAreaSender.setRows(10);
+        jScrollPane2.setViewportView(txtAreaSender);
+
+        txtAreaReceiver.setColumns(20);
+        txtAreaReceiver.setRows(5);
+        jScrollPane1.setViewportView(txtAreaReceiver);
+
+        btnSend.setText("Send");
+        btnSend.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSendActionPerformed(evt);
+            }
+        });
+
+        checkBoxPrivate.setText("Send Private");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(269, Short.MAX_VALUE)
-                .addComponent(AreaClearCheckBox, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(42, 42, 42))
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(observerComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButton1)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(AreaClearCheckBox, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(14, 14, 14))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(11, 11, 11)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel1)
+                                    .addComponent(jLabel2)
+                                    .addComponent(jLabel3)
+                                    .addComponent(jLabel4))
+                                .addGap(38, 38, 38)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblPosition)
+                                    .addComponent(lblSoldierCount)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(lblAmmoAmount)
+                                            .addComponent(lblFuelAmount))
+                                        .addGap(0, 0, Short.MAX_VALUE)))
+                                .addGap(188, 188, 188)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                        .addComponent(checkBoxPrivate, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(btnSend)))
+                                .addGap(36, 36, 36))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(BtnActivateSlider, javax.swing.GroupLayout.PREFERRED_SIZE, 304, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 318, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(28, 28, 28)
+                .addGap(16, 16, 16)
                 .addComponent(AreaClearCheckBox)
-                .addContainerGap(252, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(5, 5, 5)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(observerComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton1))
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel1)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel2)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel3)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel4)
+                        .addGap(18, 18, 18)
+                        .addComponent(BtnActivateSlider, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(33, 33, 33)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(45, 45, 45)
+                        .addComponent(lblSoldierCount)
+                        .addGap(26, 26, 26)
+                        .addComponent(lblFuelAmount)
+                        .addGap(22, 22, 22)
+                        .addComponent(lblAmmoAmount)
+                        .addGap(18, 18, 18)
+                        .addComponent(lblPosition))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(37, 37, 37)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(checkBoxPrivate)
+                            .addComponent(btnSend, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(76, Short.MAX_VALUE))
         );
 
         pack();
@@ -68,7 +255,37 @@ public class MainController extends javax.swing.JFrame {
 
     private void AreaClearCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AreaClearCheckBoxActionPerformed
         // TODO add your handling code here:
+        notifyAreaClearToObservers();
     }//GEN-LAST:event_AreaClearCheckBoxActionPerformed
+
+    private void BtnActivateSliderStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_BtnActivateSliderStateChanged
+        // TODO add your handling code here:
+        notifyActivatingBtnsToObservers();
+    }//GEN-LAST:event_BtnActivateSliderStateChanged
+
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        notifyObserverToSendState();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void btnSendActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSendActionPerformed
+        // TODO add your handling code here:
+        if (txtAreaSender.getText().isEmpty() || txtAreaSender.getText().isBlank()) {
+            return;
+        }
+        if (checkBoxPrivate.isSelected()) {
+            notifySpecificObserverToUpdateMessageArea();
+            return;
+        }
+        notifyObserversToUpdateMessageArea();
+        txtAreaSender.setText("");
+    }//GEN-LAST:event_btnSendActionPerformed
+
+    private void observerComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_observerComboBoxActionPerformed
+        // TODO add your handling code here:
+        selectedObserver = observerComboBox.getSelectedIndex()-1;
+    }//GEN-LAST:event_observerComboBoxActionPerformed
 
     /**
      * @param args the command line arguments
@@ -100,13 +317,91 @@ public class MainController extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new MainController().setVisible(true);
+//                new MainController().setVisible(true);
+
+                MainController mainController = new MainController();
+                Submarine submarine = new Submarine();
+                Tank tank = new Tank();
+                Helicopter helicopter = new Helicopter();
+
+                // Set the mainController reference for observers FIRST
+                submarine.setMainController(mainController);
+                tank.setMainController(mainController);
+                helicopter.setMainController(mainController);
+
+                // Add all observers to the main controller AFTER setting the reference
+                mainController.addObserver(tank);
+                mainController.addObserver(submarine);
+                mainController.addObserver(helicopter);
+
+                // Make all windows visible LAST
+                mainController.setVisible(true);
+                submarine.setVisible(true);
+                tank.setVisible(true);
+                helicopter.setVisible(true);
             }
         });
-        
+
     }
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JCheckBox AreaClearCheckBox;
+    private javax.swing.JSlider BtnActivateSlider;
+    private javax.swing.JButton btnSend;
+    private javax.swing.JCheckBox checkBoxPrivate;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lblAmmoAmount;
+    private javax.swing.JLabel lblFuelAmount;
+    private javax.swing.JLabel lblPosition;
+    private javax.swing.JLabel lblSoldierCount;
+    private javax.swing.JComboBox<String> observerComboBox;
+    private javax.swing.JTextArea txtAreaReceiver;
+    private javax.swing.JTextArea txtAreaSender;
     // End of variables declaration//GEN-END:variables
+
+    private int selectedObserver=-1;
+    
+    private void notifyObserversToUpdateMessageArea() {
+        for (Observer observer : observerArray) {
+            observer.updateObserversMessageArea();
+        }
+
+    }
+
+    private void notifyAreaClearToObservers() {
+        for (Observer observer : observerArray) {
+            observer.areaClearUpdate();
+        }
+    }
+
+    private void notifyActivatingBtnsToObservers() {
+        for (Observer observer : observerArray) {
+            observer.sliderBtnActivate();
+        }
+    }
+
+    private void notifyObserverToSendState() {
+        if (selectedObserver < 0) {
+            return;
+        }
+        Observer observer = observerArray.get(selectedObserver);
+        observer.selectedUnitState();
+    }
+
+    private void notifySpecificObserverToUpdateMessageArea() {
+          
+        if (selectedObserver < 0) {
+            return;
+        }
+        Observer observer = observerArray.get(selectedObserver);
+        observer.updateObserversMessageArea();
+        txtAreaSender.setText("");
+    }
 }

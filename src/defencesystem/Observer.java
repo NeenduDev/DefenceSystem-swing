@@ -10,4 +10,9 @@ package defencesystem;
  */
 public interface Observer {
     void areaClearUpdate();
+    void sliderBtnActivate();
+    void selectedUnitState();
+    void updateObserversMessageArea();
+    void updateSubjectMessageArea();
+    
 }
